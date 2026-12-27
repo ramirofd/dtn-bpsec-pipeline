@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from types import MappingProxyType
 
@@ -62,6 +62,21 @@ class RouteActivationRouteSelection:
         object.__setattr__(self, "required_keys_by_node", MappingProxyType({
             node: tuple(scopes) for node, scopes in self.required_keys_by_node.items()
         }))
+
+
+def mean_data_at_rest_exposure_pct(routes: Iterable[RouteActivationRouteSelection]) -> float:
+    """Average route percentages equally, excluding routes without intermediates."""
+    percentages = []
+    for route in routes:
+        intermediates = set(route.node_path[1:-1]).difference(route.pair)
+        if not intermediates:
+            continue
+        participants = {
+            node for operation in route.operations
+            for node in (operation.source_node, operation.acceptor_node)
+        }
+        percentages.append(100.0 * len(intermediates & participants) / len(intermediates))
+    return sum(percentages) / len(percentages) if percentages else float("nan")
 
 
 @dataclass(slots=True, frozen=True)
