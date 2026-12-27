@@ -1,6 +1,6 @@
 -r requirements-optimization.txt
 
-# Notebook execution and plotting, validated with the scenario notebooks.
+# Notebook execution and plotting for WiSEE and IP220.
 seaborn~=0.13
 nbformat~=5.10
 nbclient~=0.10
