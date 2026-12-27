@@ -12,7 +12,7 @@ from modules.domain import RouteRef
 from modules.security.keys import KeyScope
 
 if TYPE_CHECKING:
-    from pipelines.activation.bindings import GlobalActivationBindings
+    from pipelines.activation.bindings import GatewayActivationBindings, GlobalActivationBindings
 
 
 @dataclass(frozen=True, slots=True)
@@ -49,3 +49,18 @@ def extract_solution(bindings: GlobalActivationBindings, *, threshold: float = 0
         {scope: float(bindings.key_vars[scope].X) for scope in bindings.problem.key_scopes},
         threshold=threshold,
     )
+
+
+def extract_gateway_solution(bindings: GatewayActivationBindings) -> Mapping[RouteRef, float]:
+    """Detach route values and verify that enabled gateways are their exact union."""
+    if bindings.model.SolCount <= 0:
+        raise ValueError("cannot extract gateway values: solver has no feasible solution")
+    values = {ref: float(var.X) for ref, var in bindings.route_vars.items()}
+    selected = {ref for ref, value in values.items() if value > 0.5}
+    if not selected <= bindings.gateways_by_route.keys():
+        raise ValueError("selected routes must traverse the network with external endpoints")
+    expected = {node for ref in selected for node in bindings.gateways_by_route[ref]}
+    actual = {node for node, var in bindings.gateway_vars.items() if var.X > 0.5}
+    if actual != expected:
+        raise ValueError("selected gateways must equal the union required by selected routes")
+    return MappingProxyType(values)

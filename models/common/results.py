@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Generic, TypeVar
 
 from pipelines.activation import ActivationProblem, ActivationSolution, RouteActivationSelection
+
+SolutionT = TypeVar("SolutionT")
+TraceT = TypeVar("TraceT")
 
 
 @dataclass(frozen=True, slots=True)
@@ -12,8 +16,17 @@ class SweepPoint:
     key_budget: int | None = None
     target_connectivity_pct: float | None = None
     required_pairs: int | None = None
+    gateway_budget: int | None = None
 
     def __post_init__(self) -> None:
+        if self.gateway_budget is not None:
+            if any(value is not None for value in (
+                self.key_budget, self.target_connectivity_pct, self.required_pairs,
+            )):
+                raise ValueError("a gateway budget cannot be combined with another sweep parameter")
+            if type(self.gateway_budget) is not int or self.gateway_budget < 0:
+                raise ValueError("gateway_budget must be a nonnegative integer")
+            return
         if self.key_budget is not None:
             if self.target_connectivity_pct is not None or self.required_pairs is not None:
                 raise ValueError("a sweep point must choose either a key budget or a coverage target")
@@ -29,11 +42,19 @@ class SweepPoint:
 
     @property
     def bound(self) -> int:
+        if self.gateway_budget is not None:
+            return self.gateway_budget
         return self.key_budget if self.key_budget is not None else self.required_pairs
+
+    @property
+    def kind(self) -> str:
+        if self.gateway_budget is not None:
+            return "gateways"
+        return "keys" if self.key_budget is not None else "coverage"
 
 
 @dataclass(frozen=True, slots=True)
-class SolveOutcome:
+class SolveOutcome(Generic[SolutionT, TraceT]):
     point: SweepPoint
     solver_status: int
     is_optimal: bool
@@ -41,8 +62,13 @@ class SolveOutcome:
     objective_bound: float | None
     mip_gap: float | None
     runtime_seconds: float
-    solution: ActivationSolution | None
-    trace: RouteActivationSelection | None
+    solution: SolutionT | None
+    trace: TraceT | None
+    num_variables: int | None = None
+    num_binary: int | None = None
+    num_integer_nonbinary: int | None = None
+    num_constraints: int | None = None
+    num_nonzeros: int | None = None
 
     def __post_init__(self) -> None:
         if (self.solution is None) != (self.trace is None):
@@ -59,7 +85,7 @@ class SolveOutcome:
 class OptimizationResult:
     optimization_model: str
     problem: ActivationProblem
-    outcomes: tuple[SolveOutcome, ...]
+    outcomes: tuple[SolveOutcome[ActivationSolution, RouteActivationSelection], ...]
 
     @property
     def traces(self) -> tuple[RouteActivationSelection | None, ...]:

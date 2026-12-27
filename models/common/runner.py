@@ -5,13 +5,14 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation, ROUND_CEILING
+from logging import getLogger
 from math import isfinite
 from numbers import Integral
-from typing import TYPE_CHECKING, Protocol
+from typing import TYPE_CHECKING, Protocol, TypeVar
 
-from models.common.results import OptimizationResult, SolveOutcome, SweepPoint
+from models.common.results import OptimizationResult, SolveOutcome, SweepPoint, SolutionT, TraceT
 from pipelines.activation import (
-    ActivationProblem, GlobalActivationBindings, build_trace, extract_solution,
+    ActivationProblem, GlobalActivationBindings, GatewayActivationBindings, build_trace, extract_solution,
 )
 
 if TYPE_CHECKING:
@@ -29,9 +30,20 @@ class BuiltOptimization(Protocol):
     def fixed_point(self) -> SweepPoint | None: ...
 
 
+class SweepBindings(Protocol):
+    @property
+    def sweep_constraint(self) -> gp.Constr | None: ...
+
+    @property
+    def fixed_point(self) -> SweepPoint | None: ...
+
+
+BindingsT = TypeVar("BindingsT", bound=SweepBindings)
+
+
 @dataclass(frozen=True, slots=True)
 class OptimizationBindings:
-    activation: GlobalActivationBindings
+    activation: GlobalActivationBindings | GatewayActivationBindings
     sweep_constraint: gp.Constr | None = None
     fixed_point: SweepPoint | None = None
 
@@ -73,24 +85,47 @@ def run_optimization(
     A supplied environment is borrowed and never disposed by this function.
     The model is disposed on construction, optimization and extraction errors.
     """
+    for point in points:
+        if point.gateway_budget is not None:
+            raise ValueError("key activation formulations do not accept gateway budget points")
+        if point.target_connectivity_pct is not None and point.required_pairs != _required_pairs(
+            Decimal(str(point.target_connectivity_pct)), len(problem.pairs),
+        ):
+            raise ValueError("coverage point pair count does not match its percentage and problem")
+    def checked_build(model):
+        bindings = build(model, problem)
+        if bindings.activation.model is not model or bindings.activation.problem is not problem:
+            raise ValueError("builder returned bindings for another model or problem")
+        return bindings
+
+    def extract(bindings):
+        solution = extract_solution(bindings.activation)
+        return solution, build_trace(problem, solution)
+
+    outcomes = run_solver_sweep(
+        name=f"{name}_{problem.policy_id.lower()}", build=checked_build,
+        extract=extract, points=points, env=env,
+    )
+    return OptimizationResult(name, problem, outcomes)
+
+
+def run_solver_sweep(
+    *, name: str, build: Callable[[gp.Model], BindingsT],
+    extract: Callable[[BindingsT], tuple[SolutionT, TraceT]],
+    points: tuple[SweepPoint, ...], env: gp.Env | None = None,
+) -> tuple[SolveOutcome[SolutionT, TraceT], ...]:
+    """Share solver ownership and detached outcomes across key and gateway models."""
     import gurobipy as gp
     from gurobipy import GRB
 
     if not points:
         raise ValueError("an optimization run requires at least one sweep point")
-    for point in points:
-        if point.target_connectivity_pct is not None and point.required_pairs != _required_pairs(
-            Decimal(str(point.target_connectivity_pct)), len(problem.pairs),
-        ):
-            raise ValueError("coverage point pair count does not match its percentage and problem")
-    if len({point.key_budget is None for point in points}) != 1:
-        raise ValueError("an optimization sweep cannot mix key budgets and coverage targets")
-    model = gp.Model(f"{name}_{problem.policy_id.lower()}", env=env)
+    if len({point.kind for point in points}) != 1:
+        raise ValueError("an optimization sweep cannot mix budget kinds and coverage targets")
+    model = gp.Model(name, env=env)
     try:
         model.setParam("OutputFlag", 0)
-        bindings = build(model, problem)
-        if bindings.activation.model is not model or bindings.activation.problem is not problem:
-            raise ValueError("builder returned bindings for another model or problem")
+        bindings = build(model)
         model.update()
         if bindings.sweep_constraint is None:
             if bindings.fixed_point is None or points != (bindings.fixed_point,):
@@ -102,13 +137,21 @@ def run_optimization(
                 model.getAttr(GRB.Attr.RHS, [bindings.sweep_constraint])
             except (gp.GurobiError, AttributeError, TypeError) as exc:
                 raise ValueError("sweep constraint must belong to the optimization model") from exc
+        # Changing a budget RHS leaves the original matrix dimensions unchanged.
+        dimensions = dict(
+            num_variables=model.NumVars,
+            num_binary=model.NumBinVars,
+            num_integer_nonbinary=model.NumIntVars - model.NumBinVars,
+            num_constraints=model.NumConstrs,
+            num_nonzeros=model.NumNZs,
+        )
         outcomes = []
         for point in points:
             if bindings.sweep_constraint is not None:
                 bindings.sweep_constraint.RHS = point.bound
+            getLogger(__name__).info("Solving %s (%d variables) %s", name, model.NumVars, point)
             model.optimize()
-            solution = extract_solution(bindings.activation) if model.SolCount else None
-            trace = build_trace(problem, solution) if solution is not None else None
+            solution, trace = extract(bindings) if model.SolCount else (None, None)
             outcomes.append(SolveOutcome(
                 point=point,
                 solver_status=model.Status,
@@ -119,8 +162,9 @@ def run_optimization(
                 runtime_seconds=float(model.Runtime),
                 solution=solution,
                 trace=trace,
+                **dimensions,
             ))
-        return OptimizationResult(name, problem, tuple(outcomes))
+        return tuple(outcomes)
     finally:
         model.dispose()
 

@@ -14,7 +14,8 @@ from typing import TYPE_CHECKING
 
 from modules.domain import RouteRef
 from modules.security.keys import KeyScope
-from pipelines.activation.planning import ActivationProblem
+from pipelines.activation.planning import ActivationProblem, gateway_requirements
+from pipelines.catalogs import AnnotationCatalog
 
 if TYPE_CHECKING:
     import gurobipy as gp
@@ -38,6 +39,64 @@ class NodeDeliveryBindings:
     route_node_key_constraints: Mapping[tuple[RouteRef, int, KeyScope], gp.Constr]
     node_key_usage_constraints: Mapping[tuple[int, KeyScope], gp.Constr]
     key_usage_constraints: Mapping[KeyScope, gp.Constr]
+
+
+@dataclass(frozen=True, slots=True)
+class GatewayActivationBindings:
+    """Live handles for route-to-gateway feasibility, without budget or objective."""
+
+    model: gp.Model
+    annotations: AnnotationCatalog
+    network_id: int
+    route_vars: Mapping[RouteRef, gp.Var]
+    gateway_vars: Mapping[int, gp.Var]
+    gateways_by_route: Mapping[RouteRef, tuple[int, ...]]
+    route_gateway_constraints: Mapping[tuple[RouteRef, int], gp.Constr]
+    gateway_usage_constraints: Mapping[int, gp.Constr]
+
+
+def attach_gateway_activation(
+    model: gp.Model, annotations: AnnotationCatalog, *, network_id: int, all_crossings: bool = False,
+) -> GatewayActivationBindings:
+    """Require the first entrance and last exit, or all transit-side crossings.
+
+    Query existing annotations, independently of the security policy. Routes
+    whose endpoints are inside the network or which lack an entrance/exit are
+    fixed to zero. Other domains and intermediate re-entries are allowed.
+    All route references are retained; coverage policy belongs to the model.
+    """
+    import gurobipy as gp
+    from gurobipy import GRB
+
+    gateways_by_route = gateway_requirements(annotations, network_id=network_id, all_crossings=all_crossings)
+    routes_by_gateway = {}
+    for ref, nodes in gateways_by_route.items():
+        for node in sorted(set(nodes)):
+            routes_by_gateway.setdefault(node, []).append(ref)
+    routes = {
+        ref: model.addVar(vtype=GRB.BINARY, ub=1 if ref in gateways_by_route else 0,
+                         name=f"route_enabled[{_sanitize_name(str(ref))}]")
+        for ref in annotations.routes.by_id
+    }
+    gateways = {
+        node: model.addVar(vtype=GRB.BINARY, name=f"gateway_enabled[{node}]")
+        for node in sorted(routes_by_gateway)
+    }
+    implications = {
+        (ref, node): model.addConstr(routes[ref] <= gateways[node], name=f"route_requires_gateway[{ref},{node}]")
+        for ref, nodes in gateways_by_route.items() for node in sorted(set(nodes))
+    }
+    usage = {
+        node: model.addConstr(
+            gateways[node] <= gp.quicksum(routes[ref] for ref in routes_by_gateway[node]),
+            name=f"gateway_has_route[{node}]",
+        )
+        for node in gateways
+    }
+    return GatewayActivationBindings(
+        model, annotations, int(network_id), MappingProxyType(routes), MappingProxyType(gateways),
+        MappingProxyType(gateways_by_route), MappingProxyType(implications), MappingProxyType(usage),
+    )
 
 
 def attach_global_activation(

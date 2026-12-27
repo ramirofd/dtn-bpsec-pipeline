@@ -31,24 +31,43 @@ def attach_pair_coverage(activation: GlobalActivationBindings) -> PairCoverageBi
     The problem retains pairs with no candidates; their variables are zero.
     This function neither requires coverage nor chooses an objective.
     """
+    return attach_route_pair_coverage(
+        activation.model, activation.problem.routes_by_pair, activation.route_vars,
+    )
+
+
+def attach_route_pair_coverage(
+    model: gp.Model,
+    routes_by_pair: Mapping[NodePair, tuple[RouteRef, ...]],
+    route_vars: Mapping[RouteRef, gp.Var],
+) -> PairCoverageBindings:
+    """Define exact pair coverage from route variables, without requiring keys.
+
+    Keep requested pairs with no eligible routes in ``routes_by_pair``; their
+    coverage variables are forced to zero. The caller owns all route variables.
+    """
     import gurobipy as gp
     from gurobipy import GRB
 
-    model = activation.model
+    refs = [ref for pair, candidates in routes_by_pair.items() for ref in candidates]
+    if len(refs) != len(set(refs)) or set(refs) != set(route_vars):
+        raise ValueError("pair coverage must index each route variable exactly once")
+    if any(ref.pair != pair for pair, candidates in routes_by_pair.items() for ref in candidates):
+        raise ValueError("pair coverage route references must match their pair")
     pairs = {
         pair: model.addVar(vtype=GRB.BINARY, name=f"pair[{pair[0]}->{pair[1]}]")
-        for pair in activation.problem.pairs
+        for pair in routes_by_pair
     }
     implications = {
         ref: model.addConstr(var <= pairs[ref.pair], name=f"route_implies_pair[{ref}]")
-        for ref, var in activation.route_vars.items()
+        for ref, var in route_vars.items()
     }
     usage = {
         pair: model.addConstr(
-            pairs[pair] <= gp.quicksum(activation.route_vars[ref] for ref in refs),
+            pairs[pair] <= gp.quicksum(route_vars[ref] for ref in refs),
             name=f"pair_has_route[{pair[0]}->{pair[1]}]",
         )
-        for pair, refs in activation.problem.routes_by_pair.items()
+        for pair, refs in routes_by_pair.items()
     }
     return PairCoverageBindings(
         MappingProxyType(pairs), MappingProxyType(implications), MappingProxyType(usage),

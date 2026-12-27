@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from numbers import Integral
 from types import MappingProxyType
 
 from modules.domain import NodePair, PlanRef, RouteCandidate, RouteRef, Scenario
@@ -59,6 +60,15 @@ class AnnotationCatalog:
             if annotation.network_path != tuple(topology[node] for node in expected_nodes):
                 raise ValueError("annotation network path must match the scenario topology")
         object.__setattr__(self, "by_route", MappingProxyType(by_route))
+
+    def network_gateways(self, network_id: int) -> Mapping[RouteRef, tuple[int | None, int | None]]:
+        """Query every route without filtering demands or requiring security plans."""
+        topology = self.routes.scenario.topology
+        if isinstance(network_id, bool) or not isinstance(network_id, Integral) or not topology.network_exists(network_id):
+            raise ValueError("network_id must identify an existing network")
+        return MappingProxyType({
+            ref: self.by_route[ref].network_gateways(network_id) for ref in self.routes.by_id
+        })
 
 
 @dataclass(frozen=True, slots=True)

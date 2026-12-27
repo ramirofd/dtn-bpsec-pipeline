@@ -9,7 +9,39 @@ from types import MappingProxyType
 from modules.domain import OperationRef, PlanRef, RouteRef
 from modules.security.keys import KeyScope, normalize_key_scope
 from modules.security.models import SecurityModelType
-from pipelines.catalogs import ProtectionCatalog
+from pipelines.catalogs import AnnotationCatalog, ProtectionCatalog
+
+
+def gateway_requirements(
+    annotations: AnnotationCatalog, *, network_id: int, all_crossings: bool = False,
+) -> Mapping[RouteRef, tuple[int, ...]]:
+    """Transit-side gateways for complete routes, independent of security policy.
+
+    By default preserve the first entrance and last exit (possibly equal).
+    With all_crossings, include each distinct transit node at every boundary
+    in traversal order, including exits and re-entries at intermediate domains.
+
+    External endpoints may share a domain. Other domains and re-entry are
+    allowed. An absent entrance/exit or an endpoint inside the chosen network
+    cannot represent a complete transit demand. The input catalog is intact.
+    """
+    eligible = {
+        ref: (entrance, exit_node)
+        for ref, (entrance, exit_node) in annotations.network_gateways(network_id).items()
+        if entrance is not None and exit_node is not None
+        and network_id not in (annotations.by_route[ref].network_path[0],
+                               annotations.by_route[ref].network_path[-1])
+    }
+    if not all_crossings:
+        return MappingProxyType(eligible)
+    return MappingProxyType({
+        ref: tuple(dict.fromkeys(
+            crossing.entrance_node if crossing.to_network == network_id else crossing.exit_node
+            for crossing in annotations.by_route[ref].boundary_crossings
+            if network_id in (crossing.from_network, crossing.to_network)
+        ))
+        for ref in eligible
+    })
 
 
 @dataclass(frozen=True, slots=True)

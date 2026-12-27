@@ -27,6 +27,31 @@ class RouteAnnotationStageTests(unittest.TestCase):
         self.assertEqual(annotated.gateway_nodes, frozenset({2, 3, 4, 5}))
         self.assertEqual(result.routes.routes_by_pair[(5, 1)], ())
 
+    def test_network_gateways_are_queryable_without_security_or_optimization(self) -> None:
+        annotations = RouteAnnotationStage().annotate(self.routes)
+        route = annotations.by_route[self.ref]
+        self.assertEqual(route.network_gateways(1), (None, 2))
+        self.assertEqual(route.network_gateways(2), (3, 4))
+        self.assertEqual(route.network_gateways(3), (5, None))
+        self.assertEqual(route.network_gateways(999), (None, None))
+        self.assertEqual(annotations.network_gateways(2), {self.ref: (3, 4)})
+        self.assertIs(annotations.routes, self.routes)
+        with self.assertRaises(TypeError):
+            annotations.network_gateways(2)[self.ref] = (4, 3)
+        for invalid in (999, True, 2.0, "2"):
+            with self.subTest(network=invalid), self.assertRaises(ValueError):
+                annotations.network_gateways(invalid)
+
+    def test_network_gateways_use_first_entrance_and_last_exit_across_reentry(self) -> None:
+        topology = make_topology({10: (1, 2), 20: (3, 4, 5, 6), 30: (7,), 40: (8,)})
+        path = (1, 3, 5, 7, 6, 4, 8, 2)
+        route = make_route(make_contact(src, dst) for src, dst in zip(path, path[1:]))
+        routes = make_route_catalog(topology=topology, pairs=((1, 2),), routes_by_pair={(1, 2): (route,)})
+        annotation = RouteAnnotationStage().annotate(routes).by_route[RouteRef((1, 2), 1)]
+        self.assertEqual(annotation.network_gateways(20), (3, 4))
+        self.assertEqual(annotation.network_gateways(30), (7, 7))
+        self.assertEqual(annotation.network_gateways(40), (8, 8))
+
     def test_identity_remains_correct_after_catalog_reordering(self) -> None:
         first = self.routes.by_id[self.ref]
         second_ref = RouteRef((1, 5), 2)

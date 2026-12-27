@@ -4,14 +4,31 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
+from math import isfinite
 from types import MappingProxyType
 
-from modules.domain import PlanRef
-from modules.security.annotated_routes import BoundaryCrossing
+from modules.domain import PlanRef, RouteRef
+from modules.security.annotated_routes import AnnotatedRoute, BoundaryCrossing
 from modules.security.keys import KeyScope
 from modules.security.models import SecurityModelType
 from pipelines.activation.planning import ActivationProblem
 from pipelines.activation.solution import ActivationSolution
+from pipelines.catalogs import AnnotationCatalog
+
+
+def build_route_trace(
+    annotations: AnnotationCatalog, route_values: Mapping[RouteRef, float],
+) -> tuple[AnnotatedRoute, ...]:
+    """Select the original annotated routes from detached binary values.
+
+    Useful for route-only optimizations without a protection/key solution.
+    No gateway or security assumptions are added to the existing artifacts.
+    """
+    if set(route_values) != set(annotations.by_route):
+        raise ValueError("solution route references differ from the annotation catalog")
+    if any(not isfinite(value) or min(abs(value), abs(value - 1)) > 1e-5 for value in route_values.values()):
+        raise ValueError("route values must contain finite binary solution values")
+    return tuple(annotations.by_route[ref] for ref in annotations.routes.by_id if route_values[ref] > 0.5)
 
 
 @dataclass(slots=True, frozen=True)

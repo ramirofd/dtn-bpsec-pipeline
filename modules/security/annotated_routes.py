@@ -59,6 +59,20 @@ class AnnotatedRoute:
             object.__setattr__(self, name, tuple(getattr(self, name)))
         object.__setattr__(self, "gateway_nodes", frozenset(self.gateway_nodes))
 
+    def network_gateways(self, network_id: int) -> tuple[int | None, int | None]:
+        """Return the first entrance and last exit on this network's side.
+
+        This is topology information, independent of protection policies and
+        optimization. Missing crossings are ``None`` (e.g. a route starting
+        inside the network has no initial entrance). Re-entry does not reset
+        the first entrance; intermediate crossings are not returned.
+        """
+        entrance = next((crossing.entrance_node for crossing in self.boundary_crossings
+                         if crossing.to_network == network_id), None)
+        exit_node = next((crossing.exit_node for crossing in reversed(self.boundary_crossings)
+                          if crossing.from_network == network_id), None)
+        return entrance, exit_node
+
 
 def annotate_route(
     route: RouteCandidate,
