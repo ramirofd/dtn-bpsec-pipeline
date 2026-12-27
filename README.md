@@ -27,7 +27,7 @@ constraints.
 
 The scenario notebooks provide larger worked examples:
 
-- [Basic](scenarios/basic/resultados.ipynb): routes, key inventories, and initial
+- [Basic](scenarios/basic/results.ipynb): routes, key inventories, and initial
   optimization experiments.
 - [Four Planes](scenarios/wisee_four_planes_polar/four_planes.ipynb): connectivity
   sweeps, key share, operation density, exposure, and tradeoff plots.

@@ -25,7 +25,7 @@ from nbclient import NotebookClient
 ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOKS = (
     Path("docs/pipeline_usage.ipynb"),
-    Path("scenarios/basic/resultados.ipynb"),
+    Path("scenarios/basic/results.ipynb"),
     Path("scenarios/wisee_four_planes_polar/four_planes.ipynb"),
 )
 

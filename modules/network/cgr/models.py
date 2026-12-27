@@ -11,18 +11,18 @@ class Contact:
     # fixed parameters
     frm: int
     to: int
-    start: int
-    end: int
+    start: int | float
+    end: int | float
     rate: int
     confidence: float = 1.0
-    owlt: int = 0
+    owlt: int | float = 0
 
     # computed parameters
-    volume: int = field(init=False)
-    mav: list[int] = field(init=False)
+    volume: int | float = field(init=False)
+    mav: list[int | float] = field(init=False)
 
     # route search working area
-    arrival_time: int = field(default=sys.maxsize)
+    arrival_time: int | float = field(default=sys.maxsize)
     visited: bool = field(default=False)
     visited_nodes: list[int] = field(default_factory=list)
     predecessor: Contact | int = field(default=0)
@@ -129,7 +129,7 @@ class Route:
 
         self.refresh_metrics()
 
-    def refresh_metrics(self) -> None:
+    def refresh_metrics(self, *, curr_time: int | float = 0) -> None:
         assert self.hops
         hops = self.get_hops()
 
@@ -137,7 +137,7 @@ class Route:
         self.next_node = hops[0].to
         self.from_time = hops[0].start
         self.to_time = sys.maxsize
-        self.best_delivery_time = 0
+        self.best_delivery_time = curr_time
         self.confidence = 1.0
         for contact in hops:
             self.to_time = min(self.to_time, contact.end)
@@ -149,7 +149,7 @@ class Route:
         min_effective_volume_limit: int | float = sys.maxsize
         for index, contact in enumerate(hops):
             if index == 0:
-                contact.first_byte_tx_time = float(contact.start)
+                contact.first_byte_tx_time = float(max(curr_time, contact.start))
             else:
                 contact.first_byte_tx_time = max(float(contact.start), prev_last_byte_arr_time)
             bundle_tx_time = 0.0  # immediate transmission

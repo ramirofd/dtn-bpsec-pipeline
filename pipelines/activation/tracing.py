@@ -19,10 +19,10 @@ class RouteActivationContactSelection:
     hop_index: int
     from_node: int
     to_node: int
-    start: int
-    end: int
+    start: int | float
+    end: int | float
     rate: int
-    owlt: int
+    owlt: int | float
     from_network: int
     to_network: int
     crosses_network_boundary: bool

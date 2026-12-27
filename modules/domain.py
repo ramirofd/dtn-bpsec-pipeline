@@ -6,6 +6,7 @@ search/forwarding state, so a completed catalog can be reused across runs.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -13,6 +14,7 @@ from modules.network.topology import Topology, topology_load
 
 if TYPE_CHECKING:
     from modules.network.cgr.models import Contact, Route
+    from modules.network.contact_plans import ContactPlanFormat, ContactPlanReader
 
 NodePair = tuple[int, int]
 
@@ -63,13 +65,15 @@ class OperationRef:
 class ContactSnapshot:
     frm: int
     to: int
-    start: int
-    end: int
+    start: int | float
+    end: int | float
     rate: int
-    owlt: int = 0
+    owlt: int | float = 0
     confidence: float = 1.0
 
     def __post_init__(self) -> None:
+        if not all(isfinite(value) for value in (self.start, self.end, self.owlt)):
+            raise ValueError("contact times and owlt must be finite")
         if self.end <= self.start or self.rate <= 0 or self.owlt < 0:
             raise ValueError("contact requires end > start, rate > 0 and owlt >= 0")
         if not 0 <= self.confidence <= 1:
@@ -133,8 +137,16 @@ class Scenario:
         object.__setattr__(self, "pairs", pairs)
 
     @classmethod
-    def from_files(cls, *, topology_path: str | Path, contact_plan_path: str | Path) -> Scenario:
-        from modules.network.cgr.loader import cp_load
-        return cls(topology_load(str(topology_path)), tuple(
-            ContactSnapshot.from_contact(contact) for contact in cp_load(str(contact_plan_path))
-        ))
+    def from_files(
+        cls,
+        *,
+        topology_path: str | Path,
+        contact_plan_path: str | Path,
+        contact_plan_reader: ContactPlanReader | ContactPlanFormat | str | None = None,
+    ) -> Scenario:
+        from modules.network.contact_plans import load_contact_plan
+
+        return cls(
+            topology_load(str(topology_path)),
+            load_contact_plan(contact_plan_path, reader=contact_plan_reader),
+        )

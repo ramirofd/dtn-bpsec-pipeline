@@ -11,8 +11,9 @@ from matplotlib.colors import ListedColormap
 from matplotlib.figure import Figure
 from matplotlib.patches import Patch
 
-from modules.network.cgr.loader import cp_load
+from modules.domain import ContactSnapshot
 from modules.network.cgr.models import Contact
+from modules.network.contact_plans import load_contact_plan
 from modules.network.topology import Topology, topology_load
 
 
@@ -157,10 +158,16 @@ def _resolve_figure_size(*, num_time_bins: int, num_nodes: int) -> tuple[float, 
 
 
 def _resolve_contact_plan(
-    contact_plan: str | Path | Sequence[Contact] | Sequence[Mapping[str, Any]],
+    contact_plan: (
+        str
+        | Path
+        | Sequence[Contact]
+        | Sequence[ContactSnapshot]
+        | Sequence[Mapping[str, Any]]
+    ),
 ) -> list[Contact]:
     if isinstance(contact_plan, (str, Path)):
-        return cp_load(str(contact_plan))
+        return _resolve_contact_plan(load_contact_plan(contact_plan))
 
     resolved_contacts: list[Contact] = []
     for item in contact_plan:
@@ -168,14 +175,28 @@ def _resolve_contact_plan(
             resolved_contacts.append(item)
             continue
 
+        if isinstance(item, ContactSnapshot):
+            resolved_contacts.append(
+                Contact(
+                    frm=item.frm,
+                    to=item.to,
+                    start=item.start,
+                    end=item.end,
+                    rate=item.rate,
+                    owlt=item.owlt,
+                    confidence=item.confidence,
+                )
+            )
+            continue
+
         resolved_contacts.append(
             Contact(
                 frm=int(item["from"]),
                 to=int(item["to"]),
-                start=int(item["start"]),
-                end=int(item["end"]),
+                start=float(item["start"]),
+                end=float(item["end"]),
                 rate=int(item["rate"]),
-                owlt=int(item.get("owlt", 0)),
+                owlt=float(item.get("owlt", 0)),
             )
         )
 
@@ -242,7 +263,7 @@ def _build_node_order(network_entries: Sequence[Mapping[str, Any]]) -> list[int]
     return node_ids
 
 
-def _build_time_bins(contacts: Sequence[Contact]) -> list[tuple[int, int]]:
+def _build_time_bins(contacts: Sequence[Contact]) -> list[tuple[int | float, int | float]]:
     boundaries = sorted({contact.start for contact in contacts} | {contact.end for contact in contacts})
     if len(boundaries) < 2:
         raise ValueError("contact plan must define at least one non-empty time interval")
@@ -252,7 +273,7 @@ def _build_time_bins(contacts: Sequence[Contact]) -> list[tuple[int, int]]:
 def _build_temporal_array(
     *,
     contacts: Sequence[Contact],
-    time_bins: Sequence[tuple[int, int]],
+    time_bins: Sequence[tuple[int | float, int | float]],
     node_ids: Sequence[int],
 ) -> np.ndarray:
     node_index_by_id = {node_id: index for index, node_id in enumerate(node_ids)}

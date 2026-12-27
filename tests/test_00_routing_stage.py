@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from dataclasses import FrozenInstanceError
+import json
 import unittest
 
 from modules.domain import ContactSnapshot, RouteRef, Scenario
+from modules.network.contact_plans import JsonContactPlanReader
 from pipelines.catalogs import RouteCatalog
 from pipelines.routing import CGRYenRouting, RoutingAlgorithm, RoutingBatchRequest, RoutingRequest
 from pipelines.simulation import RoutingStage, SimulationPipeline, RouteAnnotationStage, SecurityPlanningStage
@@ -24,6 +26,29 @@ class RecordingRoutingAlgorithm(RoutingAlgorithm):
 
 
 class RoutingStageTests(unittest.TestCase):
+    def test_subsecond_delays_and_waiting_determine_route_order(self) -> None:
+        contacts = JsonContactPlanReader().parse(json.dumps([
+            {"from": 1, "to": 2, "start": 0, "end": 1, "rate": 9600, "owlt": 0.012},
+            {"from": 2, "to": 4, "start": 0.020, "end": 1, "rate": 9600, "owlt": 0.005},
+            {"from": 1, "to": 3, "start": 0, "end": 1, "rate": 9600, "owlt": 0.010},
+            {"from": 3, "to": 4, "start": 0, "end": 1, "rate": 9600, "owlt": 0.030},
+        ]))
+        scenario = Scenario(make_topology({1: (1, 2, 3, 4)}), contacts, ((1, 4),))
+        routes = RoutingStage(CGRYenRouting(max_routes=2)).compute(RoutingBatchRequest(scenario))
+        first, second = [routes.by_id[ref] for ref in routes.routes_by_pair[(1, 4)]]
+        self.assertEqual(tuple(c.to for c in first.contacts), (2, 4))
+        self.assertAlmostEqual(first.best_delivery_time, 0.025)
+        self.assertAlmostEqual(second.best_delivery_time, 0.040)
+
+    def test_subsecond_propagation_can_make_a_contact_unreachable(self) -> None:
+        contacts = (
+            ContactSnapshot(1, 2, 0, 1, 9600, 0.012),
+            ContactSnapshot(2, 3, 0, 0.011, 9600, 0.005),
+        )
+        scenario = Scenario(make_topology({1: (1, 2, 3)}), contacts, ((1, 3),))
+        routes = RoutingStage(CGRYenRouting(max_routes=1)).compute(RoutingBatchRequest(scenario))
+        self.assertEqual(routes.routes_by_pair[(1, 3)], ())
+
     def test_enumerates_pairs_and_forwards_immutable_request(self) -> None:
         topology = make_topology({1: (1, 2), 2: (3,)})
         scenario = make_scenario(topology, [make_contact(1, 3), make_contact(3, 2)])
