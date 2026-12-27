@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from modules.domain import ContactSnapshot, Scenario
 from modules.network.cgr.algorithms import cgr_anchor, cgr_depleted, cgr_ended, cgr_yen
+from modules.network.cgr.ion_yen import cgr_ion_yen
 from modules.network.cgr.models import Contact, Route
 from modules.network.topology import Topology
 
@@ -33,6 +35,7 @@ class RoutingRequest:
     contacts: tuple[ContactSnapshot, ...]
     topology: Topology
     num_routes: int | None = None
+    on_route: Callable[[int], None] | None = None
 
     def __post_init__(self) -> None:
         _validate_limit(self.num_routes)
@@ -67,7 +70,19 @@ class CGRYenRouting(RoutingAlgorithm):
     def compute_routes(self, request: RoutingRequest) -> list[Route]:
         return cgr_yen(source=request.source, destination=request.destination,
                        curr_time=request.curr_time, contact_plan=_working_contacts(request),
-                       num_routes=self.max_routes if request.num_routes is None else request.num_routes)
+                       num_routes=self.max_routes if request.num_routes is None else request.num_routes,
+                       on_route=request.on_route)
+
+
+class CGRIonYenRouting(CGRYenRouting):
+    """ION-style route generation with the same K and progress contract as CGRYenRouting."""
+    name = "cgr_ion_yen"
+
+    def compute_routes(self, request: RoutingRequest) -> list[Route]:
+        return cgr_ion_yen(source=request.source, destination=request.destination,
+                           curr_time=request.curr_time, contacts=request.contacts,
+                           num_routes=self.max_routes if request.num_routes is None else request.num_routes,
+                           on_route=request.on_route)
 
 
 class CGRAnchorRouting(RoutingAlgorithm):
@@ -83,7 +98,8 @@ class CGREndedRouting(RoutingAlgorithm):
 
     def compute_routes(self, request: RoutingRequest) -> list[Route]:
         return cgr_ended(source=request.source, destination=request.destination,
-                         curr_time=request.curr_time, contact_plan=_working_contacts(request))
+                         curr_time=request.curr_time, contact_plan=_working_contacts(request),
+                         num_routes=request.num_routes, on_route=request.on_route)
 
 
 class CGRDepletedRouting(RoutingAlgorithm):
@@ -95,4 +111,5 @@ class CGRDepletedRouting(RoutingAlgorithm):
     def compute_routes(self, request: RoutingRequest) -> list[Route]:
         return cgr_depleted(source=request.source, destination=request.destination,
                             curr_time=request.curr_time, contact_plan=_working_contacts(request),
-                            keep_residual_volume=self.keep_residual_volume)
+                            keep_residual_volume=self.keep_residual_volume,
+                            num_routes=request.num_routes, on_route=request.on_route)

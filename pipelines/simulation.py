@@ -1,7 +1,7 @@
 """Composable domain pipeline; stages communicate only through catalogs."""
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 from modules.domain import PlanRef, RouteCandidate, RouteRef
@@ -27,13 +27,19 @@ class RoutingStage:
     def __init__(self, algorithm: RoutingAlgorithm | None = None) -> None:
         self.algorithm = CGRYenRouting() if algorithm is None else algorithm
 
-    def compute(self, request: RoutingBatchRequest) -> RouteCatalog:
+    def compute(
+        self,
+        request: RoutingBatchRequest,
+        *,
+        on_route: Callable[[int], None] | None = None,
+    ) -> RouteCatalog:
         scenario = request.scenario
         candidates: dict[RouteRef, RouteCandidate] = {}
         for pair in scenario.pairs:
             routes = self.algorithm.compute_routes(RoutingRequest(
                 source=pair[0], destination=pair[1], curr_time=request.curr_time,
                 contacts=scenario.contacts, topology=scenario.topology, num_routes=request.num_routes,
+                on_route=on_route,
             ))
             if request.num_routes is not None:
                 routes = routes[:request.num_routes]

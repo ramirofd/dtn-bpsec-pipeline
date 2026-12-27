@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 import logging
 import sys
 from typing import TypeAlias
@@ -214,7 +215,15 @@ def cgr_depth(source: int, destination: int, contact_plan: ContactPlan) -> list[
 
 
 # calculates best num_routes (K) routes out of a contact graph
-def cgr_yen(source: int, destination: int, curr_time: int, contact_plan: ContactPlan, num_routes: int) -> list[Route]:
+def cgr_yen(
+    source: int,
+    destination: int,
+    curr_time: int,
+    contact_plan: ContactPlan,
+    num_routes: int,
+    *,
+    on_route: Callable[[int], None] | None = None,
+) -> list[Route]:
     debug = logger.isEnabledFor(logging.DEBUG)
 
     # best routes (container A)
@@ -238,6 +247,8 @@ def cgr_yen(source: int, destination: int, curr_time: int, contact_plan: Contact
     if route is None:
         return routes
     routes.append(route)
+    if on_route is not None:
+        on_route(len(routes))
     routes[0].hops.insert(0, root_contact)
 
     for k in range(num_routes - 1):
@@ -322,6 +333,8 @@ def cgr_yen(source: int, destination: int, curr_time: int, contact_plan: Contact
 
         # add best route to routes
         routes.append(potential_routes[0])
+        if on_route is not None:
+            on_route(len(routes))
         potential_routes.pop(0)
 
     # remove root_contact from hops and refresh values
@@ -390,14 +403,22 @@ def cgr_anchor(source: int, destination: int, curr_time: int, contact_plan: Cont
 
 
 # compute route list using first-ended (time-based search)
-def cgr_ended(source: int, destination: int, curr_time: int, contact_plan: ContactPlan) -> list[Route]:
+def cgr_ended(
+    source: int,
+    destination: int,
+    curr_time: int,
+    contact_plan: ContactPlan,
+    *,
+    num_routes: int | None = None,
+    on_route: Callable[[int], None] | None = None,
+) -> list[Route]:
     routes: list[Route] = []
 
     # create Root Contact
     root_contact = Contact(source, source, 0, sys.maxsize, 100, 1.0, 0)  # root contact
     root_contact.arrival_time = curr_time
 
-    while True:
+    while num_routes is None or len(routes) < num_routes:
         route = cgr_dijkstra(root_contact, destination, contact_plan)
         if not route:
             break  # no more routes in contact graph
@@ -408,6 +429,8 @@ def cgr_ended(source: int, destination: int, curr_time: int, contact_plan: Conta
                 hop.suppressed = True
 
         routes.append(route)
+        if on_route is not None:
+            on_route(len(routes))
 
     return routes
 
@@ -419,6 +442,9 @@ def cgr_depleted(
     curr_time: int,
     contact_plan: ContactPlan,
     keep_residual_volume: bool = False,
+    *,
+    num_routes: int | None = None,
+    on_route: Callable[[int], None] | None = None,
 ) -> list[Route]:
     routes: list[Route] = []
 
@@ -431,7 +457,7 @@ def cgr_depleted(
         for contact in contact_plan:
             contact.clear_management_working_area()
 
-    while True:
+    while num_routes is None or len(routes) < num_routes:
         route = cgr_dijkstra(root_contact, destination, contact_plan)
         if not route:
             break  # no more routes in contact graph
@@ -445,5 +471,7 @@ def cgr_depleted(
                 hop.suppressed = True
 
         routes.append(route)
+        if on_route is not None:
+            on_route(len(routes))
 
     return routes
