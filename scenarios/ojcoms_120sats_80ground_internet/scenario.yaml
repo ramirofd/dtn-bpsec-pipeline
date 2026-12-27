@@ -1,0 +1,917 @@
+# 120 satellites / 4 planes / 30 satellites per plane / F=1.
+# Walker Star (S), altitude 2000 km, inclination 90 deg.
+# Supplied effective constellation parameters preserved; obsolete comments removed.
+# 80 synthetic ground installations: IDs 1..40 remote, 41..80 urban reference.
+# Terrestrial internet absent for IDs 1..40 BY MODEL ASSUMPTION ONLY.
+# No measured coverage claim; satellite access is not classified as absent.
+# All surface altitudes idealized to 0 m; positions are not surveyed station sites.
+# No new epoch: CPD uses its default untagged epoch, as in the supplied scenario.
+# Range 2500 km applies to all links at the satellite end, including feeder links.
+# Group metadata and separate transport/external domains are in companion files.
+# Raw geometry only; interface limits require scheduling/FCP to resolve contention.
+name: one-shell-120sats-80ground
+duration-s: 259200.0
+step-s: 60.0
+# Geometric contacts; decimal propagation is retained in JSON as range_km / c.
+light-time: false
+constellations:
+- code: S:2000:90:120/4/1
+  central-body: Earth
+  base-id: 100
+  name-prefix: sat
+  data-rate-bps: 9600
+  constraints:
+    max-range-km: 2500
+  max-interfaces: 2
+  link-patterns:
+  - rank-offset: 1
+  - plane-offset: 3
+    conditions:
+    - eq:
+      - mod:
+        - rank
+        - 2
+      - mod:
+        - plane
+        - 2
+nodes:
+- id: 1
+  name: GS-01-Brooks interior
+  type: lander
+  central-body: Earth
+  latitude-deg: 68
+  longitude-deg: -153
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 2
+  name: GS-02-Yukon interior
+  type: lander
+  central-body: Earth
+  latitude-deg: 65
+  longitude-deg: -136
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 3
+  name: GS-03-Canadian Shield
+  type: lander
+  central-body: Earth
+  latitude-deg: 61
+  longitude-deg: -105
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 4
+  name: GS-04-Labrador interior
+  type: lander
+  central-body: Earth
+  latitude-deg: 57
+  longitude-deg: -64
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 5
+  name: GS-05-Greenland interior
+  type: lander
+  central-body: Earth
+  latitude-deg: 75
+  longitude-deg: -42
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 6
+  name: GS-06-Sonoran Desert
+  type: lander
+  central-body: Earth
+  latitude-deg: 29
+  longitude-deg: -112
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 7
+  name: GS-07-Western Amazon
+  type: lander
+  central-body: Earth
+  latitude-deg: -5
+  longitude-deg: -70
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 8
+  name: GS-08-Central Amazon
+  type: lander
+  central-body: Earth
+  latitude-deg: -3
+  longitude-deg: -63
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 9
+  name: GS-09-Guiana interior
+  type: lander
+  central-body: Earth
+  latitude-deg: 3
+  longitude-deg: -58
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 10
+  name: GS-10-Chaco interior
+  type: lander
+  central-body: Earth
+  latitude-deg: -21
+  longitude-deg: -61
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 11
+  name: GS-11-Atacama interior
+  type: lander
+  central-body: Earth
+  latitude-deg: -24
+  longitude-deg: -69
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 12
+  name: GS-12-Patagonia interior
+  type: lander
+  central-body: Earth
+  latitude-deg: -47
+  longitude-deg: -70
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 13
+  name: GS-13-Altiplano
+  type: lander
+  central-body: Earth
+  latitude-deg: -19
+  longitude-deg: -68
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 14
+  name: GS-14-Sahara in Mali
+  type: lander
+  central-body: Earth
+  latitude-deg: 22
+  longitude-deg: -5
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 15
+  name: GS-15-Sahara in Algeria
+  type: lander
+  central-body: Earth
+  latitude-deg: 26
+  longitude-deg: 3
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 16
+  name: GS-16-Sahara in Libya
+  type: lander
+  central-body: Earth
+  latitude-deg: 25
+  longitude-deg: 18
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 17
+  name: GS-17-Chad interior
+  type: lander
+  central-body: Earth
+  latitude-deg: 18
+  longitude-deg: 20
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 18
+  name: GS-18-Sahara in Mauritania
+  type: lander
+  central-body: Earth
+  latitude-deg: 21
+  longitude-deg: -11
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 19
+  name: GS-19-Congo Basin
+  type: lander
+  central-body: Earth
+  latitude-deg: -1
+  longitude-deg: 23
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 20
+  name: GS-20-Namib interior
+  type: lander
+  central-body: Earth
+  latitude-deg: -23
+  longitude-deg: 15
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 21
+  name: GS-21-Kalahari interior
+  type: lander
+  central-body: Earth
+  latitude-deg: -23
+  longitude-deg: 22
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 22
+  name: GS-22-Rub al Khali
+  type: lander
+  central-body: Earth
+  latitude-deg: 20
+  longitude-deg: 51
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 23
+  name: GS-23-Lut Desert
+  type: lander
+  central-body: Earth
+  latitude-deg: 30
+  longitude-deg: 58
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 24
+  name: GS-24-Gobi
+  type: lander
+  central-body: Earth
+  latitude-deg: 43
+  longitude-deg: 104
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 25
+  name: GS-25-Tibetan Plateau
+  type: lander
+  central-body: Earth
+  latitude-deg: 33
+  longitude-deg: 87
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 26
+  name: GS-26-Yakutia interior
+  type: lander
+  central-body: Earth
+  latitude-deg: 66
+  longitude-deg: 125
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 27
+  name: GS-27-Chukotka interior
+  type: lander
+  central-body: Earth
+  latitude-deg: 66
+  longitude-deg: 170
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 28
+  name: GS-28-Kamchatka interior
+  type: lander
+  central-body: Earth
+  latitude-deg: 58
+  longitude-deg: 160
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 29
+  name: GS-29-Borneo interior
+  type: lander
+  central-body: Earth
+  latitude-deg: 1
+  longitude-deg: 115
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 30
+  name: GS-30-Great Sandy Desert
+  type: lander
+  central-body: Earth
+  latitude-deg: -21
+  longitude-deg: 125
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 31
+  name: GS-31-Gibson Desert
+  type: lander
+  central-body: Earth
+  latitude-deg: -24
+  longitude-deg: 128
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 32
+  name: GS-32-Simpson Desert
+  type: lander
+  central-body: Earth
+  latitude-deg: -25
+  longitude-deg: 137
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 33
+  name: GS-33-Cape York interior
+  type: lander
+  central-body: Earth
+  latitude-deg: -13
+  longitude-deg: 142.5
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 34
+  name: GS-34-New Guinea Highlands
+  type: lander
+  central-body: Earth
+  latitude-deg: -6
+  longitude-deg: 143
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 35
+  name: GS-35-Fiordland interior
+  type: lander
+  central-body: Earth
+  latitude-deg: -45.5
+  longitude-deg: 167.3
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 36
+  name: GS-36-Lapland interior
+  type: lander
+  central-body: Earth
+  latitude-deg: 68
+  longitude-deg: 25
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 37
+  name: GS-37-Iceland interior
+  type: lander
+  central-body: Earth
+  latitude-deg: 65
+  longitude-deg: -18
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 38
+  name: GS-38-Western Antarctic interior
+  type: lander
+  central-body: Earth
+  latitude-deg: -80
+  longitude-deg: -100
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 39
+  name: GS-39-Central Antarctic interior
+  type: lander
+  central-body: Earth
+  latitude-deg: -80
+  longitude-deg: 0
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 40
+  name: GS-40-Eastern Antarctic interior
+  type: lander
+  central-body: Earth
+  latitude-deg: -78
+  longitude-deg: 100
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 41
+  name: GS-41-Anchorage
+  type: lander
+  central-body: Earth
+  latitude-deg: 61.2181
+  longitude-deg: -149.9003
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 42
+  name: GS-42-Vancouver
+  type: lander
+  central-body: Earth
+  latitude-deg: 49.2827
+  longitude-deg: -123.1207
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 43
+  name: GS-43-Los Angeles
+  type: lander
+  central-body: Earth
+  latitude-deg: 34.0522
+  longitude-deg: -118.2437
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 44
+  name: GS-44-Mexico City
+  type: lander
+  central-body: Earth
+  latitude-deg: 19.4326
+  longitude-deg: -99.1332
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 45
+  name: GS-45-New York
+  type: lander
+  central-body: Earth
+  latitude-deg: 40.7128
+  longitude-deg: -74.006
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 46
+  name: GS-46-Toronto
+  type: lander
+  central-body: Earth
+  latitude-deg: 43.6532
+  longitude-deg: -79.3832
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 47
+  name: GS-47-Panama City
+  type: lander
+  central-body: Earth
+  latitude-deg: 8.9824
+  longitude-deg: -79.5199
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 48
+  name: GS-48-Havana
+  type: lander
+  central-body: Earth
+  latitude-deg: 23.1136
+  longitude-deg: -82.3666
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 49
+  name: GS-49-Bogota
+  type: lander
+  central-body: Earth
+  latitude-deg: 4.711
+  longitude-deg: -74.0721
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 50
+  name: GS-50-Lima
+  type: lander
+  central-body: Earth
+  latitude-deg: -12.0464
+  longitude-deg: -77.0428
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 51
+  name: GS-51-Santiago
+  type: lander
+  central-body: Earth
+  latitude-deg: -33.4489
+  longitude-deg: -70.6693
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 52
+  name: GS-52-Buenos Aires
+  type: lander
+  central-body: Earth
+  latitude-deg: -34.6037
+  longitude-deg: -58.3816
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 53
+  name: GS-53-Sao Paulo
+  type: lander
+  central-body: Earth
+  latitude-deg: -23.5505
+  longitude-deg: -46.6333
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 54
+  name: GS-54-Quito
+  type: lander
+  central-body: Earth
+  latitude-deg: -0.1807
+  longitude-deg: -78.4678
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 55
+  name: GS-55-Greater Montevideo
+  type: lander
+  central-body: Earth
+  latitude-deg: -34.7
+  longitude-deg: -56.2
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 56
+  name: GS-56-Charleroi
+  type: lander
+  central-body: Earth
+  latitude-deg: 50.403
+  longitude-deg: 4.428
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 57
+  name: GS-57-London
+  type: lander
+  central-body: Earth
+  latitude-deg: 51.5074
+  longitude-deg: -0.1278
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 58
+  name: GS-58-Madrid
+  type: lander
+  central-body: Earth
+  latitude-deg: 40.4168
+  longitude-deg: -3.7038
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 59
+  name: GS-59-Rome
+  type: lander
+  central-body: Earth
+  latitude-deg: 41.9028
+  longitude-deg: 12.4964
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 60
+  name: GS-60-Berlin
+  type: lander
+  central-body: Earth
+  latitude-deg: 52.52
+  longitude-deg: 13.405
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 61
+  name: GS-61-Helsinki
+  type: lander
+  central-body: Earth
+  latitude-deg: 60.1699
+  longitude-deg: 24.9384
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 62
+  name: GS-62-Moscow
+  type: lander
+  central-body: Earth
+  latitude-deg: 55.7558
+  longitude-deg: 37.6173
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 63
+  name: GS-63-Dakar
+  type: lander
+  central-body: Earth
+  latitude-deg: 14.7167
+  longitude-deg: -17.4677
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 64
+  name: GS-64-Rabat
+  type: lander
+  central-body: Earth
+  latitude-deg: 34.0209
+  longitude-deg: -6.8416
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 65
+  name: GS-65-Lagos
+  type: lander
+  central-body: Earth
+  latitude-deg: 6.5244
+  longitude-deg: 3.3792
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 66
+  name: GS-66-Kinshasa
+  type: lander
+  central-body: Earth
+  latitude-deg: -4.4419
+  longitude-deg: 15.2663
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 67
+  name: GS-67-Nairobi
+  type: lander
+  central-body: Earth
+  latitude-deg: -1.2921
+  longitude-deg: 36.8219
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 68
+  name: GS-68-Cape Town
+  type: lander
+  central-body: Earth
+  latitude-deg: -33.9249
+  longitude-deg: 18.4241
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 69
+  name: GS-69-Addis Ababa
+  type: lander
+  central-body: Earth
+  latitude-deg: 9.03
+  longitude-deg: 38.74
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 70
+  name: GS-70-Dubai
+  type: lander
+  central-body: Earth
+  latitude-deg: 25.2048
+  longitude-deg: 55.2708
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 71
+  name: GS-71-Delhi
+  type: lander
+  central-body: Earth
+  latitude-deg: 28.6139
+  longitude-deg: 77.209
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 72
+  name: GS-72-Bangkok
+  type: lander
+  central-body: Earth
+  latitude-deg: 13.7563
+  longitude-deg: 100.5018
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 73
+  name: GS-73-Beijing
+  type: lander
+  central-body: Earth
+  latitude-deg: 39.9042
+  longitude-deg: 116.4074
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 74
+  name: GS-74-Tokyo
+  type: lander
+  central-body: Earth
+  latitude-deg: 35.6762
+  longitude-deg: 139.6503
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 75
+  name: GS-75-Jakarta
+  type: lander
+  central-body: Earth
+  latitude-deg: -6.2088
+  longitude-deg: 106.8456
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 76
+  name: GS-76-Singapore
+  type: lander
+  central-body: Earth
+  latitude-deg: 1.3521
+  longitude-deg: 103.8198
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 77
+  name: GS-77-Sydney
+  type: lander
+  central-body: Earth
+  latitude-deg: -33.8688
+  longitude-deg: 151.2093
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 78
+  name: GS-78-Perth
+  type: lander
+  central-body: Earth
+  latitude-deg: -31.9523
+  longitude-deg: 115.8613
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 79
+  name: GS-79-Auckland
+  type: lander
+  central-body: Earth
+  latitude-deg: -36.8485
+  longitude-deg: 174.7633
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0
+- id: 80
+  name: GS-80-Suva
+  type: lander
+  central-body: Earth
+  latitude-deg: -18.1248
+  longitude-deg: 178.4501
+  altitude-m: 0.0
+  data-rate-bps: 9600
+  max-interfaces: 1
+  constraints:
+    min-elevation-deg: 10.0

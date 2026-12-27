@@ -1,0 +1,81 @@
+id,name,region,latitude_deg,longitude_deg,altitude_m,group,terrestrial_internet_assumption,coverage_verified,coordinate_basis,external_domain_id
+1,Brooks interior,North America,68,-153,0,remote_assumed_offline,absent,False,synthetic_regional_site,1
+2,Yukon interior,North America,65,-136,0,remote_assumed_offline,absent,False,synthetic_regional_site,2
+3,Canadian Shield,North America,61,-105,0,remote_assumed_offline,absent,False,synthetic_regional_site,3
+4,Labrador interior,North America,57,-64,0,remote_assumed_offline,absent,False,synthetic_regional_site,4
+5,Greenland interior,North America,75,-42,0,remote_assumed_offline,absent,False,synthetic_regional_site,5
+6,Sonoran Desert,North America,29,-112,0,remote_assumed_offline,absent,False,synthetic_regional_site,6
+7,Western Amazon,South America,-5,-70,0,remote_assumed_offline,absent,False,synthetic_regional_site,7
+8,Central Amazon,South America,-3,-63,0,remote_assumed_offline,absent,False,synthetic_regional_site,8
+9,Guiana interior,South America,3,-58,0,remote_assumed_offline,absent,False,synthetic_regional_site,9
+10,Chaco interior,South America,-21,-61,0,remote_assumed_offline,absent,False,synthetic_regional_site,10
+11,Atacama interior,South America,-24,-69,0,remote_assumed_offline,absent,False,synthetic_regional_site,11
+12,Patagonia interior,South America,-47,-70,0,remote_assumed_offline,absent,False,synthetic_regional_site,12
+13,Altiplano,South America,-19,-68,0,remote_assumed_offline,absent,False,synthetic_regional_site,13
+14,Sahara in Mali,Africa,22,-5,0,remote_assumed_offline,absent,False,synthetic_regional_site,14
+15,Sahara in Algeria,Africa,26,3,0,remote_assumed_offline,absent,False,synthetic_regional_site,15
+16,Sahara in Libya,Africa,25,18,0,remote_assumed_offline,absent,False,synthetic_regional_site,16
+17,Chad interior,Africa,18,20,0,remote_assumed_offline,absent,False,synthetic_regional_site,17
+18,Sahara in Mauritania,Africa,21,-11,0,remote_assumed_offline,absent,False,synthetic_regional_site,18
+19,Congo Basin,Africa,-1,23,0,remote_assumed_offline,absent,False,synthetic_regional_site,19
+20,Namib interior,Africa,-23,15,0,remote_assumed_offline,absent,False,synthetic_regional_site,20
+21,Kalahari interior,Africa,-23,22,0,remote_assumed_offline,absent,False,synthetic_regional_site,21
+22,Rub al Khali,Asia,20,51,0,remote_assumed_offline,absent,False,synthetic_regional_site,22
+23,Lut Desert,Asia,30,58,0,remote_assumed_offline,absent,False,synthetic_regional_site,23
+24,Gobi,Asia,43,104,0,remote_assumed_offline,absent,False,synthetic_regional_site,24
+25,Tibetan Plateau,Asia,33,87,0,remote_assumed_offline,absent,False,synthetic_regional_site,25
+26,Yakutia interior,Asia,66,125,0,remote_assumed_offline,absent,False,synthetic_regional_site,26
+27,Chukotka interior,Asia,66,170,0,remote_assumed_offline,absent,False,synthetic_regional_site,27
+28,Kamchatka interior,Asia,58,160,0,remote_assumed_offline,absent,False,synthetic_regional_site,28
+29,Borneo interior,Asia,1,115,0,remote_assumed_offline,absent,False,synthetic_regional_site,29
+30,Great Sandy Desert,Oceania,-21,125,0,remote_assumed_offline,absent,False,synthetic_regional_site,30
+31,Gibson Desert,Oceania,-24,128,0,remote_assumed_offline,absent,False,synthetic_regional_site,31
+32,Simpson Desert,Oceania,-25,137,0,remote_assumed_offline,absent,False,synthetic_regional_site,32
+33,Cape York interior,Oceania,-13,142.5,0,remote_assumed_offline,absent,False,synthetic_regional_site,33
+34,New Guinea Highlands,Oceania,-6,143,0,remote_assumed_offline,absent,False,synthetic_regional_site,34
+35,Fiordland interior,Oceania,-45.5,167.3,0,remote_assumed_offline,absent,False,synthetic_regional_site,35
+36,Lapland interior,Europe,68,25,0,remote_assumed_offline,absent,False,synthetic_regional_site,36
+37,Iceland interior,Europe,65,-18,0,remote_assumed_offline,absent,False,synthetic_regional_site,37
+38,Western Antarctic interior,Antarctica,-80,-100,0,remote_assumed_offline,absent,False,synthetic_regional_site,38
+39,Central Antarctic interior,Antarctica,-80,0,0,remote_assumed_offline,absent,False,synthetic_regional_site,39
+40,Eastern Antarctic interior,Antarctica,-78,100,0,remote_assumed_offline,absent,False,synthetic_regional_site,40
+41,Anchorage,North America,61.2181,-149.9003,0,urban_reference,available,False,approximate_city_reference,2000
+42,Vancouver,North America,49.2827,-123.1207,0,urban_reference,available,False,approximate_city_reference,2000
+43,Los Angeles,North America,34.0522,-118.2437,0,urban_reference,available,False,approximate_city_reference,2000
+44,Mexico City,North America,19.4326,-99.1332,0,urban_reference,available,False,approximate_city_reference,2000
+45,New York,North America,40.7128,-74.006,0,urban_reference,available,False,approximate_city_reference,2000
+46,Toronto,North America,43.6532,-79.3832,0,urban_reference,available,False,approximate_city_reference,2000
+47,Panama City,North America,8.9824,-79.5199,0,urban_reference,available,False,approximate_city_reference,2000
+48,Havana,North America,23.1136,-82.3666,0,urban_reference,available,False,approximate_city_reference,2000
+49,Bogota,South America,4.711,-74.0721,0,urban_reference,available,False,approximate_city_reference,2000
+50,Lima,South America,-12.0464,-77.0428,0,urban_reference,available,False,approximate_city_reference,2000
+51,Santiago,South America,-33.4489,-70.6693,0,urban_reference,available,False,approximate_city_reference,2000
+52,Buenos Aires,South America,-34.6037,-58.3816,0,urban_reference,available,False,approximate_city_reference,2000
+53,Sao Paulo,South America,-23.5505,-46.6333,0,urban_reference,available,False,approximate_city_reference,2000
+54,Quito,South America,-0.1807,-78.4678,0,urban_reference,available,False,approximate_city_reference,2000
+55,Greater Montevideo,South America,-34.7,-56.2,0,urban_reference,available,False,approximate_city_reference,2000
+56,Charleroi,Europe,50.403,4.428,0,urban_reference,available,False,approximate_city_reference,2000
+57,London,Europe,51.5074,-0.1278,0,urban_reference,available,False,approximate_city_reference,2000
+58,Madrid,Europe,40.4168,-3.7038,0,urban_reference,available,False,approximate_city_reference,2000
+59,Rome,Europe,41.9028,12.4964,0,urban_reference,available,False,approximate_city_reference,2000
+60,Berlin,Europe,52.52,13.405,0,urban_reference,available,False,approximate_city_reference,2000
+61,Helsinki,Europe,60.1699,24.9384,0,urban_reference,available,False,approximate_city_reference,2000
+62,Moscow,Europe,55.7558,37.6173,0,urban_reference,available,False,approximate_city_reference,2000
+63,Dakar,Africa,14.7167,-17.4677,0,urban_reference,available,False,approximate_city_reference,2000
+64,Rabat,Africa,34.0209,-6.8416,0,urban_reference,available,False,approximate_city_reference,2000
+65,Lagos,Africa,6.5244,3.3792,0,urban_reference,available,False,approximate_city_reference,2000
+66,Kinshasa,Africa,-4.4419,15.2663,0,urban_reference,available,False,approximate_city_reference,2000
+67,Nairobi,Africa,-1.2921,36.8219,0,urban_reference,available,False,approximate_city_reference,2000
+68,Cape Town,Africa,-33.9249,18.4241,0,urban_reference,available,False,approximate_city_reference,2000
+69,Addis Ababa,Africa,9.03,38.74,0,urban_reference,available,False,approximate_city_reference,2000
+70,Dubai,Asia,25.2048,55.2708,0,urban_reference,available,False,approximate_city_reference,2000
+71,Delhi,Asia,28.6139,77.209,0,urban_reference,available,False,approximate_city_reference,2000
+72,Bangkok,Asia,13.7563,100.5018,0,urban_reference,available,False,approximate_city_reference,2000
+73,Beijing,Asia,39.9042,116.4074,0,urban_reference,available,False,approximate_city_reference,2000
+74,Tokyo,Asia,35.6762,139.6503,0,urban_reference,available,False,approximate_city_reference,2000
+75,Jakarta,Asia,-6.2088,106.8456,0,urban_reference,available,False,approximate_city_reference,2000
+76,Singapore,Asia,1.3521,103.8198,0,urban_reference,available,False,approximate_city_reference,2000
+77,Sydney,Oceania,-33.8688,151.2093,0,urban_reference,available,False,approximate_city_reference,2000
+78,Perth,Oceania,-31.9523,115.8613,0,urban_reference,available,False,approximate_city_reference,2000
+79,Auckland,Oceania,-36.8485,174.7633,0,urban_reference,available,False,approximate_city_reference,2000
+80,Suva,Oceania,-18.1248,178.4501,0,urban_reference,available,False,approximate_city_reference,2000

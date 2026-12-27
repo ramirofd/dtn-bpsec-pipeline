@@ -1,0 +1,1845 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -153,
+          68
+        ]
+      },
+      "properties": {
+        "id": 1,
+        "name": "Brooks interior",
+        "region": "North America",
+        "latitude_deg": 68,
+        "longitude_deg": -153,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -136,
+          65
+        ]
+      },
+      "properties": {
+        "id": 2,
+        "name": "Yukon interior",
+        "region": "North America",
+        "latitude_deg": 65,
+        "longitude_deg": -136,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105,
+          61
+        ]
+      },
+      "properties": {
+        "id": 3,
+        "name": "Canadian Shield",
+        "region": "North America",
+        "latitude_deg": 61,
+        "longitude_deg": -105,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64,
+          57
+        ]
+      },
+      "properties": {
+        "id": 4,
+        "name": "Labrador interior",
+        "region": "North America",
+        "latitude_deg": 57,
+        "longitude_deg": -64,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -42,
+          75
+        ]
+      },
+      "properties": {
+        "id": 5,
+        "name": "Greenland interior",
+        "region": "North America",
+        "latitude_deg": 75,
+        "longitude_deg": -42,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -112,
+          29
+        ]
+      },
+      "properties": {
+        "id": 6,
+        "name": "Sonoran Desert",
+        "region": "North America",
+        "latitude_deg": 29,
+        "longitude_deg": -112,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70,
+          -5
+        ]
+      },
+      "properties": {
+        "id": 7,
+        "name": "Western Amazon",
+        "region": "South America",
+        "latitude_deg": -5,
+        "longitude_deg": -70,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63,
+          -3
+        ]
+      },
+      "properties": {
+        "id": 8,
+        "name": "Central Amazon",
+        "region": "South America",
+        "latitude_deg": -3,
+        "longitude_deg": -63,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 8
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58,
+          3
+        ]
+      },
+      "properties": {
+        "id": 9,
+        "name": "Guiana interior",
+        "region": "South America",
+        "latitude_deg": 3,
+        "longitude_deg": -58,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -61,
+          -21
+        ]
+      },
+      "properties": {
+        "id": 10,
+        "name": "Chaco interior",
+        "region": "South America",
+        "latitude_deg": -21,
+        "longitude_deg": -61,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 10
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -69,
+          -24
+        ]
+      },
+      "properties": {
+        "id": 11,
+        "name": "Atacama interior",
+        "region": "South America",
+        "latitude_deg": -24,
+        "longitude_deg": -69,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70,
+          -47
+        ]
+      },
+      "properties": {
+        "id": 12,
+        "name": "Patagonia interior",
+        "region": "South America",
+        "latitude_deg": -47,
+        "longitude_deg": -70,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 12
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -68,
+          -19
+        ]
+      },
+      "properties": {
+        "id": 13,
+        "name": "Altiplano",
+        "region": "South America",
+        "latitude_deg": -19,
+        "longitude_deg": -68,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 13
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5,
+          22
+        ]
+      },
+      "properties": {
+        "id": 14,
+        "name": "Sahara in Mali",
+        "region": "Africa",
+        "latitude_deg": 22,
+        "longitude_deg": -5,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 14
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3,
+          26
+        ]
+      },
+      "properties": {
+        "id": 15,
+        "name": "Sahara in Algeria",
+        "region": "Africa",
+        "latitude_deg": 26,
+        "longitude_deg": 3,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18,
+          25
+        ]
+      },
+      "properties": {
+        "id": 16,
+        "name": "Sahara in Libya",
+        "region": "Africa",
+        "latitude_deg": 25,
+        "longitude_deg": 18,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20,
+          18
+        ]
+      },
+      "properties": {
+        "id": 17,
+        "name": "Chad interior",
+        "region": "Africa",
+        "latitude_deg": 18,
+        "longitude_deg": 20,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 17
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -11,
+          21
+        ]
+      },
+      "properties": {
+        "id": 18,
+        "name": "Sahara in Mauritania",
+        "region": "Africa",
+        "latitude_deg": 21,
+        "longitude_deg": -11,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23,
+          -1
+        ]
+      },
+      "properties": {
+        "id": 19,
+        "name": "Congo Basin",
+        "region": "Africa",
+        "latitude_deg": -1,
+        "longitude_deg": 23,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 19
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15,
+          -23
+        ]
+      },
+      "properties": {
+        "id": 20,
+        "name": "Namib interior",
+        "region": "Africa",
+        "latitude_deg": -23,
+        "longitude_deg": 15,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 20
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22,
+          -23
+        ]
+      },
+      "properties": {
+        "id": 21,
+        "name": "Kalahari interior",
+        "region": "Africa",
+        "latitude_deg": -23,
+        "longitude_deg": 22,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 21
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51,
+          20
+        ]
+      },
+      "properties": {
+        "id": 22,
+        "name": "Rub al Khali",
+        "region": "Asia",
+        "latitude_deg": 20,
+        "longitude_deg": 51,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 22
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          58,
+          30
+        ]
+      },
+      "properties": {
+        "id": 23,
+        "name": "Lut Desert",
+        "region": "Asia",
+        "latitude_deg": 30,
+        "longitude_deg": 58,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 23
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104,
+          43
+        ]
+      },
+      "properties": {
+        "id": 24,
+        "name": "Gobi",
+        "region": "Asia",
+        "latitude_deg": 43,
+        "longitude_deg": 104,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 24
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          87,
+          33
+        ]
+      },
+      "properties": {
+        "id": 25,
+        "name": "Tibetan Plateau",
+        "region": "Asia",
+        "latitude_deg": 33,
+        "longitude_deg": 87,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125,
+          66
+        ]
+      },
+      "properties": {
+        "id": 26,
+        "name": "Yakutia interior",
+        "region": "Asia",
+        "latitude_deg": 66,
+        "longitude_deg": 125,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 26
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          170,
+          66
+        ]
+      },
+      "properties": {
+        "id": 27,
+        "name": "Chukotka interior",
+        "region": "Asia",
+        "latitude_deg": 66,
+        "longitude_deg": 170,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 27
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          160,
+          58
+        ]
+      },
+      "properties": {
+        "id": 28,
+        "name": "Kamchatka interior",
+        "region": "Asia",
+        "latitude_deg": 58,
+        "longitude_deg": 160,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 28
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115,
+          1
+        ]
+      },
+      "properties": {
+        "id": 29,
+        "name": "Borneo interior",
+        "region": "Asia",
+        "latitude_deg": 1,
+        "longitude_deg": 115,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125,
+          -21
+        ]
+      },
+      "properties": {
+        "id": 30,
+        "name": "Great Sandy Desert",
+        "region": "Oceania",
+        "latitude_deg": -21,
+        "longitude_deg": 125,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 30
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128,
+          -24
+        ]
+      },
+      "properties": {
+        "id": 31,
+        "name": "Gibson Desert",
+        "region": "Oceania",
+        "latitude_deg": -24,
+        "longitude_deg": 128,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 31
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137,
+          -25
+        ]
+      },
+      "properties": {
+        "id": 32,
+        "name": "Simpson Desert",
+        "region": "Oceania",
+        "latitude_deg": -25,
+        "longitude_deg": 137,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 32
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.5,
+          -13
+        ]
+      },
+      "properties": {
+        "id": 33,
+        "name": "Cape York interior",
+        "region": "Oceania",
+        "latitude_deg": -13,
+        "longitude_deg": 142.5,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          143,
+          -6
+        ]
+      },
+      "properties": {
+        "id": 34,
+        "name": "New Guinea Highlands",
+        "region": "Oceania",
+        "latitude_deg": -6,
+        "longitude_deg": 143,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 34
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          167.3,
+          -45.5
+        ]
+      },
+      "properties": {
+        "id": 35,
+        "name": "Fiordland interior",
+        "region": "Oceania",
+        "latitude_deg": -45.5,
+        "longitude_deg": 167.3,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 35
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25,
+          68
+        ]
+      },
+      "properties": {
+        "id": 36,
+        "name": "Lapland interior",
+        "region": "Europe",
+        "latitude_deg": 68,
+        "longitude_deg": 25,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 36
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -18,
+          65
+        ]
+      },
+      "properties": {
+        "id": 37,
+        "name": "Iceland interior",
+        "region": "Europe",
+        "latitude_deg": 65,
+        "longitude_deg": -18,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 37
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100,
+          -80
+        ]
+      },
+      "properties": {
+        "id": 38,
+        "name": "Western Antarctic interior",
+        "region": "Antarctica",
+        "latitude_deg": -80,
+        "longitude_deg": -100,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 38
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0,
+          -80
+        ]
+      },
+      "properties": {
+        "id": 39,
+        "name": "Central Antarctic interior",
+        "region": "Antarctica",
+        "latitude_deg": -80,
+        "longitude_deg": 0,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 39
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100,
+          -78
+        ]
+      },
+      "properties": {
+        "id": 40,
+        "name": "Eastern Antarctic interior",
+        "region": "Antarctica",
+        "latitude_deg": -78,
+        "longitude_deg": 100,
+        "altitude_m": 0,
+        "group": "remote_assumed_offline",
+        "terrestrial_internet_assumption": "absent",
+        "coverage_verified": false,
+        "coordinate_basis": "synthetic_regional_site",
+        "external_domain_id": 40
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -149.9003,
+          61.2181
+        ]
+      },
+      "properties": {
+        "id": 41,
+        "name": "Anchorage",
+        "region": "North America",
+        "latitude_deg": 61.2181,
+        "longitude_deg": -149.9003,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.1207,
+          49.2827
+        ]
+      },
+      "properties": {
+        "id": 42,
+        "name": "Vancouver",
+        "region": "North America",
+        "latitude_deg": 49.2827,
+        "longitude_deg": -123.1207,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2437,
+          34.0522
+        ]
+      },
+      "properties": {
+        "id": 43,
+        "name": "Los Angeles",
+        "region": "North America",
+        "latitude_deg": 34.0522,
+        "longitude_deg": -118.2437,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.1332,
+          19.4326
+        ]
+      },
+      "properties": {
+        "id": 44,
+        "name": "Mexico City",
+        "region": "North America",
+        "latitude_deg": 19.4326,
+        "longitude_deg": -99.1332,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.006,
+          40.7128
+        ]
+      },
+      "properties": {
+        "id": 45,
+        "name": "New York",
+        "region": "North America",
+        "latitude_deg": 40.7128,
+        "longitude_deg": -74.006,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3832,
+          43.6532
+        ]
+      },
+      "properties": {
+        "id": 46,
+        "name": "Toronto",
+        "region": "North America",
+        "latitude_deg": 43.6532,
+        "longitude_deg": -79.3832,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.5199,
+          8.9824
+        ]
+      },
+      "properties": {
+        "id": 47,
+        "name": "Panama City",
+        "region": "North America",
+        "latitude_deg": 8.9824,
+        "longitude_deg": -79.5199,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.3666,
+          23.1136
+        ]
+      },
+      "properties": {
+        "id": 48,
+        "name": "Havana",
+        "region": "North America",
+        "latitude_deg": 23.1136,
+        "longitude_deg": -82.3666,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0721,
+          4.711
+        ]
+      },
+      "properties": {
+        "id": 49,
+        "name": "Bogota",
+        "region": "South America",
+        "latitude_deg": 4.711,
+        "longitude_deg": -74.0721,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.0428,
+          -12.0464
+        ]
+      },
+      "properties": {
+        "id": 50,
+        "name": "Lima",
+        "region": "South America",
+        "latitude_deg": -12.0464,
+        "longitude_deg": -77.0428,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.6693,
+          -33.4489
+        ]
+      },
+      "properties": {
+        "id": 51,
+        "name": "Santiago",
+        "region": "South America",
+        "latitude_deg": -33.4489,
+        "longitude_deg": -70.6693,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.3816,
+          -34.6037
+        ]
+      },
+      "properties": {
+        "id": 52,
+        "name": "Buenos Aires",
+        "region": "South America",
+        "latitude_deg": -34.6037,
+        "longitude_deg": -58.3816,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.6333,
+          -23.5505
+        ]
+      },
+      "properties": {
+        "id": 53,
+        "name": "Sao Paulo",
+        "region": "South America",
+        "latitude_deg": -23.5505,
+        "longitude_deg": -46.6333,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4678,
+          -0.1807
+        ]
+      },
+      "properties": {
+        "id": 54,
+        "name": "Quito",
+        "region": "South America",
+        "latitude_deg": -0.1807,
+        "longitude_deg": -78.4678,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -56.2,
+          -34.7
+        ]
+      },
+      "properties": {
+        "id": 55,
+        "name": "Greater Montevideo",
+        "region": "South America",
+        "latitude_deg": -34.7,
+        "longitude_deg": -56.2,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.428,
+          50.403
+        ]
+      },
+      "properties": {
+        "id": 56,
+        "name": "Charleroi",
+        "region": "Europe",
+        "latitude_deg": 50.403,
+        "longitude_deg": 4.428,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1278,
+          51.5074
+        ]
+      },
+      "properties": {
+        "id": 57,
+        "name": "London",
+        "region": "Europe",
+        "latitude_deg": 51.5074,
+        "longitude_deg": -0.1278,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.7038,
+          40.4168
+        ]
+      },
+      "properties": {
+        "id": 58,
+        "name": "Madrid",
+        "region": "Europe",
+        "latitude_deg": 40.4168,
+        "longitude_deg": -3.7038,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.4964,
+          41.9028
+        ]
+      },
+      "properties": {
+        "id": 59,
+        "name": "Rome",
+        "region": "Europe",
+        "latitude_deg": 41.9028,
+        "longitude_deg": 12.4964,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.405,
+          52.52
+        ]
+      },
+      "properties": {
+        "id": 60,
+        "name": "Berlin",
+        "region": "Europe",
+        "latitude_deg": 52.52,
+        "longitude_deg": 13.405,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.9384,
+          60.1699
+        ]
+      },
+      "properties": {
+        "id": 61,
+        "name": "Helsinki",
+        "region": "Europe",
+        "latitude_deg": 60.1699,
+        "longitude_deg": 24.9384,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6173,
+          55.7558
+        ]
+      },
+      "properties": {
+        "id": 62,
+        "name": "Moscow",
+        "region": "Europe",
+        "latitude_deg": 55.7558,
+        "longitude_deg": 37.6173,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -17.4677,
+          14.7167
+        ]
+      },
+      "properties": {
+        "id": 63,
+        "name": "Dakar",
+        "region": "Africa",
+        "latitude_deg": 14.7167,
+        "longitude_deg": -17.4677,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.8416,
+          34.0209
+        ]
+      },
+      "properties": {
+        "id": 64,
+        "name": "Rabat",
+        "region": "Africa",
+        "latitude_deg": 34.0209,
+        "longitude_deg": -6.8416,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3792,
+          6.5244
+        ]
+      },
+      "properties": {
+        "id": 65,
+        "name": "Lagos",
+        "region": "Africa",
+        "latitude_deg": 6.5244,
+        "longitude_deg": 3.3792,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.2663,
+          -4.4419
+        ]
+      },
+      "properties": {
+        "id": 66,
+        "name": "Kinshasa",
+        "region": "Africa",
+        "latitude_deg": -4.4419,
+        "longitude_deg": 15.2663,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.8219,
+          -1.2921
+        ]
+      },
+      "properties": {
+        "id": 67,
+        "name": "Nairobi",
+        "region": "Africa",
+        "latitude_deg": -1.2921,
+        "longitude_deg": 36.8219,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.4241,
+          -33.9249
+        ]
+      },
+      "properties": {
+        "id": 68,
+        "name": "Cape Town",
+        "region": "Africa",
+        "latitude_deg": -33.9249,
+        "longitude_deg": 18.4241,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.74,
+          9.03
+        ]
+      },
+      "properties": {
+        "id": 69,
+        "name": "Addis Ababa",
+        "region": "Africa",
+        "latitude_deg": 9.03,
+        "longitude_deg": 38.74,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.2708,
+          25.2048
+        ]
+      },
+      "properties": {
+        "id": 70,
+        "name": "Dubai",
+        "region": "Asia",
+        "latitude_deg": 25.2048,
+        "longitude_deg": 55.2708,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.209,
+          28.6139
+        ]
+      },
+      "properties": {
+        "id": 71,
+        "name": "Delhi",
+        "region": "Asia",
+        "latitude_deg": 28.6139,
+        "longitude_deg": 77.209,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.5018,
+          13.7563
+        ]
+      },
+      "properties": {
+        "id": 72,
+        "name": "Bangkok",
+        "region": "Asia",
+        "latitude_deg": 13.7563,
+        "longitude_deg": 100.5018,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.4074,
+          39.9042
+        ]
+      },
+      "properties": {
+        "id": 73,
+        "name": "Beijing",
+        "region": "Asia",
+        "latitude_deg": 39.9042,
+        "longitude_deg": 116.4074,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6503,
+          35.6762
+        ]
+      },
+      "properties": {
+        "id": 74,
+        "name": "Tokyo",
+        "region": "Asia",
+        "latitude_deg": 35.6762,
+        "longitude_deg": 139.6503,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8456,
+          -6.2088
+        ]
+      },
+      "properties": {
+        "id": 75,
+        "name": "Jakarta",
+        "region": "Asia",
+        "latitude_deg": -6.2088,
+        "longitude_deg": 106.8456,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8198,
+          1.3521
+        ]
+      },
+      "properties": {
+        "id": 76,
+        "name": "Singapore",
+        "region": "Asia",
+        "latitude_deg": 1.3521,
+        "longitude_deg": 103.8198,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.2093,
+          -33.8688
+        ]
+      },
+      "properties": {
+        "id": 77,
+        "name": "Sydney",
+        "region": "Oceania",
+        "latitude_deg": -33.8688,
+        "longitude_deg": 151.2093,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.8613,
+          -31.9523
+        ]
+      },
+      "properties": {
+        "id": 78,
+        "name": "Perth",
+        "region": "Oceania",
+        "latitude_deg": -31.9523,
+        "longitude_deg": 115.8613,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          174.7633,
+          -36.8485
+        ]
+      },
+      "properties": {
+        "id": 79,
+        "name": "Auckland",
+        "region": "Oceania",
+        "latitude_deg": -36.8485,
+        "longitude_deg": 174.7633,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          178.4501,
+          -18.1248
+        ]
+      },
+      "properties": {
+        "id": 80,
+        "name": "Suva",
+        "region": "Oceania",
+        "latitude_deg": -18.1248,
+        "longitude_deg": 178.4501,
+        "altitude_m": 0,
+        "group": "urban_reference",
+        "terrestrial_internet_assumption": "available",
+        "coverage_verified": false,
+        "coordinate_basis": "approximate_city_reference",
+        "external_domain_id": 2000
+      }
+    }
+  ]
+}

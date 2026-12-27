@@ -40,6 +40,16 @@ dist/
 *.html
 *.png
 
-new_WISEE_2026_DTN_Security_Schemes_Optimization/
+/working/contact-plan-designer-local/
 
 .matplotlib-cache/
+# Routing experiment checkpoints
+.cgr_comparison_cache/
+
+# Derived from the native CPD plan by the notebook
+/scenarios/ojcoms_120sats_80ground_internet/contact_plan_ip220_ion_yen.json
+
+# Local working files and manuscript
+/working
+
+/OJCOMS_SI

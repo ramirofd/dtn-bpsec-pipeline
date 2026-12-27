@@ -1,0 +1,40 @@
+{
+  "cpd_schema_valid": true,
+  "total_nodes": 200,
+  "satellites": 120,
+  "ground_nodes": 80,
+  "remote_assumed_offline": 40,
+  "urban_reference": 40,
+  "coverage_verified": false,
+  "regions": {
+    "North America": 14,
+    "South America": 14,
+    "Africa": 15,
+    "Asia": 15,
+    "Oceania": 10,
+    "Europe": 9,
+    "Antarctica": 3
+  },
+  "remote_regions": {
+    "North America": 6,
+    "South America": 7,
+    "Africa": 8,
+    "Asia": 8,
+    "Oceania": 6,
+    "Europe": 2,
+    "Antarctica": 3
+  },
+  "duration_s": 259200.0,
+  "step_s": 60.0,
+  "contact_plan_computed": true,
+  "scenario_sha256": "438392dd1686e8211f3d4415c858d2b6fbc69c8e938006caae0452c94c7218e8",
+  "ground_nodes_sha256": "64c215192c6bbe963ee1146ca965f0110515d64a1e38061113335922f29f1873",
+  "pending_geometric_json": false,
+  "active_contact_plan": {
+    "source": "cpd_plan.json",
+    "source_sha256": "c367eba7393661ed4517627805f98249dbe53751e51832120d77474b35142ae6",
+    "access_mode": "true",
+    "fcp_applied": false,
+    "physical_contacts": 145230
+  }
+}
