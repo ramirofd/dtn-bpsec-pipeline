@@ -63,10 +63,23 @@ communication with node 220 in both directions, giving 80 ordered pairs.
    minimum is zero and the secondary objective maximizes total routes.
    The notebook compares both models using the same catalogs and budgets.
 
+### Reproduce the paper figures and tables
+
+Run [Figures 4–8 and Tables 2–7](scenarios/ojcoms_120sats_80ground_internet/paper_figures_ip220.ipynb)
+from top to bottom using the saved IP220 results and `topology.json`. The paper
+calls M6 **Model 1** and M7 **Model 2**. After setup, you can rerun any figure
+or table independently without Gurobi or the manuscript. Table 7 uses the
+solver times recorded in the two `*_sweep.csv` files.
+
+Both exports are off by default. Output paths are relative to the scenario.
+
+- `GUARDAR_FIGURAS = True` writes the PDFs and the TikZ source for Figure 7 to `build/paper_figures/`.
+- `GUARDAR_TABLAS = True` writes the LaTeX `tabular*` blocks to `build/paper_tables/`.
+
 ### Read the saved results
 
 You can inspect the [reference results](scenarios/ojcoms_120sats_80ground_internet/results_models_6_7_ip220/)
-without running Gurobi. Each model has 484 solutions, one for each combination
+without running Gurobi. Models 6 and 7 each have 484 solutions, one for each combination
 of 11 gateway budgets, 11 key budgets and four candidate limits (K = 1, 5, 10, 20).
 
 | Files for each model | Contents |
@@ -77,14 +90,14 @@ of 11 gateway budgets, 11 key budgets and four candidate limits (K = 1, 5, 10, 2
 | `*_summary_by_K.csv` | Model size and runtime statistics by K |
 
 To reconstruct a selection, look up each ID in the catalog for the same model
-and K. Contact indices start at zero in the logical IP220 plan. The combined
-tables `model_size_and_runtime_by_K.csv`, `runtime_by_budget.csv` and
-`rates_by_class.csv` summarize the reference run. Rerunning each notebook
-updates only that model's four files.
+and K. Contact indices start at zero in the logical IP220 plan. Rerunning
+Model 6 or 7 updates only that model's four files. The combined tables
+`model_size_and_runtime_by_K.csv`, `runtime_by_budget.csv` and
+`rates_by_class.csv` summarize an earlier run. Use the per-model sweeps
+for the timings in Table 7.
 
-The saved tables retain the original runtimes and fingerprint from before the
-models were renumbered. The fingerprint includes the source code, so a new run
-with the current code will produce a different fingerprint.
+The fingerprint includes the source code. Runtimes and fingerprints can
+change between runs even when the selected routes are identical.
 
 ### Repeat the optimization
 
