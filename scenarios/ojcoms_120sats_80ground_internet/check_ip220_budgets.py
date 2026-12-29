@@ -39,7 +39,7 @@ def verified_catalogs():
     base = Scenario(top, contacts, pairs)
     routes = RoutingStage(CGRIonYenRouting(max_routes=10)).compute(
         RoutingBatchRequest(base, curr_time=0, num_routes=10))
-    data = pd.read_csv(INPUT_DIR / "M6_catalog.csv.gz")
+    data = pd.read_csv(INPUT_DIR / "M6_catalog.csv")
     contact_index = {c: i for i, c in enumerate(base.contacts)}
     for k in (10, 5):
         cat = RouteCatalog(base, {r: v for r, v in routes.by_id.items() if r.candidate_id <= k})
@@ -81,7 +81,7 @@ def run():
         for k, ann in verified_catalogs():
             for model in MODELS:
                 data = solve_sweep(env, model, ann, k)
-                data.assign(fingerprint=fingerprint).to_csv(OUTPUT_DIR / f"{model}_K{k}_previous_limits.csv.gz", index=False)
+                data.assign(fingerprint=fingerprint).to_csv(OUTPUT_DIR / f"{model}_K{k}_previous_limits.csv", index=False)
 
 
 if __name__ == "__main__":

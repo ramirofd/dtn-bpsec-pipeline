@@ -85,8 +85,8 @@ of 11 gateway budgets, 11 key budgets and four candidate limits (K = 1, 5, 10, 2
 | Files for each model | Contents |
 |---|---|
 | `M6_sweep.csv` or `M7_sweep.csv` | Metrics, resource limits and usage, runtimes and solver status |
-| `*_catalog.csv.gz` | Node path, contact sequence, gateways and key scopes for each candidate |
-| `*_selection.csv.gz` | Selected route IDs for each combination of K and budgets |
+| `*_catalog.csv` | Node path, contact sequence, gateways and key scopes for each candidate |
+| `*_selection.csv` | Selected route IDs for each combination of K and budgets |
 | `*_summary_by_K.csv` | Model size and runtime statistics by K |
 
 To reconstruct a selection, look up each ID in the catalog for the same model
